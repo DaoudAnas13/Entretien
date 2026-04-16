@@ -1,0 +1,200 @@
+1. Tu dis maîtriser Java 21. Donne-moi les changements qui impactent vraiment une codebase Spring Boot en production, pas juste la liste des features.
+2. Différence entre Java 8, 11, 17 et 21 en production ?
+3. Si Java 21 a Virtual Threads, pourquoi utiliser encore Reactor/WebFlux ?
+4. Quand utiliser Virtual Threads vs WebFlux ?
+5. Explique pourquoi volatile ne suffit pas pour un compteur partagé.
+6. JMM : volatile, synchronized, Atomic en pratique ?
+7. À quel moment Spring crée les proxies AOP et pourquoi c’est important ?
+8. Spring Container : cycle de vie, BeanPostProcessor et proxy ?
+9. Pourquoi éviter l’injection par champ (`@Autowired` sur attribut) dans une équipe senior ?
+10. IoC/DI : pourquoi l'injection constructeur est la norme senior ?
+11. J’ai `@Transactional` sur `processPayment()`, mais aucun rollback. Pourquoi ?
+12. AOP et self-invocation : pourquoi @Transactional ne s'applique pas ?
+13. Différence concrète entre `REQUIRED` et `REQUIRES_NEW`, et impact métier ?
+14. @Transactional : propagation, isolation, rollback rules ?
+15. Explique le flow complet pour valider un JWT utilisateur dans une API Spring Security.
+16. OAuth2 + JWT : flow de validation côté resource server ?
+17. Tu mets la validation JWT dans un Interceptor ou un Filter ? Pourquoi ?
+18. Filter vs Interceptor : qui fait quoi en sécurité ?
+19. Comment standardiser les erreurs API sans exposer de détails sensibles ?
+20. Global Exception Handler : @ControllerAdvice + ProblemDetail ?
+21. Explique précisément comment Spring Boot décide de créer un bean auto-configuré et comment tu l’overrides sans casser l’écosystème.
+22. Spring Boot auto-configuration : comment ça marche et comment override proprement ?
+23. En hexagonal, tu mets `@Transactional` où exactement ? Dans le domaine, l’application, ou l’adapter ?
+24. Frontière transactionnelle en architecture hexagonale ?
+25. Le JWT est toujours mieux car stateless, non ?
+26. JWT stateless vs session stateful : quel choix senior ?
+27. Pourquoi sécuriser au niveau méthode si tes endpoints sont déjà protégés ?
+28. @PreAuthorize et SpEL avancé : sécurité au niveau méthode ?
+29. Dans un stock e-commerce, quand l’optimistic locking est-il insuffisant ?
+30. Optimistic vs pessimistic locking : quel lock pour quel conflit ?
+31. Pourquoi un cache peut empirer la cohérence métier et comment tu le maîtrises ?
+32. Caching avec @Cacheable : cohérence, invalidation et pièges ?
+33. Tu valides tout en controller, c’est suffisant ?
+34. Validation avancée : @Valid, groups, custom validator ?
+35. Si un incident prod survient, quelles données regardes-tu en premier ?
+36. Observabilité : logs structurés, métriques et traces corrélées ?
+37. Comment garantis-tu qu’un retry client ne crée pas deux paiements ?
+38. Idempotence API : éviter les doubles paiements/commandes ?
+39. Dessine un checkout qui tient la charge Black Friday et explique les compromis.
+40. System design : checkout scalable et résilient ?
+41. Tu choisis quoi entre G1 et ZGC pour un service checkout, et pourquoi ?
+42. G1, ZGC, Shenandoah : quel GC choisir en Java 21 ?
+43. Tu suspectes une fuite mémoire en prod, tu fais quoi en premier ?
+44. Profilage JVM en production : méthode senior ?
+45. RestTemplate est deprecated style, tu migres tout d’un coup vers WebClient ?
+46. WebClient vs RestTemplate : migration pragmatique ?
+47. Pourquoi un retry mal réglé peut empirer une panne ?
+48. Resilience4j : retry, circuit breaker, bulkhead, timelimiter ?
+49. `@EventListener` est-il transactionnel par défaut ?
+50. Spring Events sync vs async et pièges transactionnels ?
+51. Ton outbox garantit exactement-once global ?
+52. Outbox avancé : ordering, reprocessing, exactly-once pragmatique ?
+53. Pourquoi mapper directement DTO vers entity peut être dangereux ?
+54. Mapping DTO/Entity : éviter l'anémie domaine avec MapStruct ?
+55. Comment empêches-tu un tenant A d’accéder aux données du tenant B en cas de bug endpoint ?
+56. Multi-tenant security : isolation stricte des données ?
+57. La requête est lente. Tu ajoutes un index tout de suite ?
+58. Indexation DB et plans d'exécution : approche senior API critique ?
+59. Comment éviter les oversells massifs pendant une vente flash ?
+60. System design avancé : inventory reservation at scale ?
+61. Que se passe-t-il si ton pool est saturé en prod, et quelle policy choisis-tu ?
+62. Thread pools : saturation et politique de rejection ?
+63. Pourquoi Structured Concurrency est utile si on a déjà `CompletableFuture` ?
+64. Structured Concurrency Java 21 : intérêt réel et limites ?
+65. Ton API reçoit un token valide mais avec mauvaise audience. Tu fais quoi ?
+66. OAuth2 avancé : token exchange, introspection, audiences ?
+67. Si ton front Angular appelle ton API avec cookies, CSRF est-il encore utile ?
+68. CORS, CSRF, SameSite : SPA Angular + API Spring Security ?
+69. Tu stockes les secrets où et comment tu gères la rotation sans downtime ?
+70. Secrets management : rotation et chiffrement ?
+71. Tu préfères versionner par URL, header ou media type ?
+72. API versioning : compatibilité backward en production ?
+73. Pourquoi un feature flag mal géré peut augmenter ta dette technique ?
+74. Feature flags : rollout progressif et kill switch ?
+75. Pourquoi tes tests d’intégration seuls ne suffisent pas ?
+76. Test pyramide Spring Boot : équilibre unitaires/intégration/end-to-end ?
+77. Pourquoi Testcontainers est préférable à une base locale partagée entre développeurs ?
+78. Testcontainers avancé : DB + Kafka + dépendances externes ?
+79. Propose une architecture complète marketplace robuste, puis donne les compromis.
+80. System design final : architecture cible entretien senior ?
+81. Ton projet est hexagonal sur le papier. Comment détectes-tu qu’il ne l’est pas en réalité ?
+82. Hexagonal architecture : anti-patterns les plus fréquents ?
+83. SOLID est-il absolu ? Donne un cas où tu déroges volontairement.
+84. SOLID en contexte Spring : quand déroger intelligemment ?
+85. Tu dupliques du code pour aller vite. C’est acceptable ?
+86. KISS vs DRY : arbitrage produit rapide ?
+87. Comment choisis-tu les bounded contexts sans tomber dans un découpage technique ?
+88. DDD stratégique : bounded contexts et context map ?
+89. Pourquoi tout ne doit pas être un aggregate root ?
+90. DDD tactique : aggregate, entity, value object ?
+91. Tu démarres par quel test et pourquoi ?
+92. TDD senior : outside-in vs inside-out ?
+93. Comment vérifies-tu que les dépendances vont bien de l’extérieur vers l’intérieur ?
+94. Clean Architecture : règle de dépendance directionnelle ?
+95. Tu dois refactor un module risqué sans specs complètes. Par où commencer ?
+96. Refactoring guidé par tests et dette technique ?
+97. C’est quoi concrètement l’Ubiquitous Language dans une équipe agile ?
+98. Ubiquitous Language : alignement dev-métier ?
+99. Comment critiques-tu une architecture sans juste donner ton opinion ?
+100. Design review en entretien : évaluer une architecture candidate ?
+101. Si tu as peu de temps, comment fais-tu un event storming utile et pas théorique ?
+102. Event storming rapide : cadrer un domaine en 90 minutes ?
+103. Pourquoi ne pas appliquer CQRS partout ?
+104. CQRS : quand c'est pertinent, quand c'est excessif ?
+105. Pourquoi le modèle anémique pose problème si ça marche ?
+106. Anemic domain model vs rich domain model ?
+107. Quand utilises-tu Specification au lieu de if/else ?
+108. Specification pattern pour règles métier combinables ?
+109. Comment décides-tu qu’une logique va dans un domain service et pas un application service ?
+110. Domain service vs application service ?
+111. Pourquoi un ACL est parfois indispensable même s’il semble ‘du code en plus’ ?
+112. Anti-corruption layer face à un legacy ?
+113. Tu ferais un big bang pour passer en microservices ?
+114. Migration monolithe vers services : stratégie réaliste ?
+115. Pourquoi l’architecture échoue parfois malgré un bon design technique ?
+116. Alignement équipe et ownership domaine ?
+117. Comment documenter sans produire une doc morte en 2 semaines ?
+118. Documentation architecture légère et utile ?
+119. En design interview, comment éviter de donner une solution ‘générique’ ?
+120. Interview case : proposer et défendre les arbitrages ?
+121. Explique Reactor sans réciter la théorie: qu’est-ce qui change concrètement en prod ?
+122. Reactor fundamentals : Publisher, Subscriber, backpressure ?
+123. Pourquoi `flatMap` peut casser l’ordre métier ?
+124. Opérateurs avancés : flatMap, concatMap, switchIfEmpty ?
+125. Pourquoi `onErrorResume` peut masquer un bug grave ?
+126. Gestion d'erreurs réactive : retry, fallback, contexte ?
+127. `@Transactional` marche pareil en JDBC et R2DBC ?
+128. Transactions réactives avec R2DBC : limites et patterns ?
+129. Pourquoi `block()` dans les tests réactifs est souvent une mauvaise idée ?
+130. Tests réactifs avec StepVerifier ?
+131. Comment testes-tu un retry avec backoff 30 secondes sans ralentir ta CI ?
+132. Temps virtuel dans les tests Reactor ?
+133. Tu utilises quoi de JUnit 5 au-delà du test basique ?
+134. JUnit 5 avancé : paramétrés, nested, extensions ?
+135. Quand un spy est utile et quand il devient un smell ?
+136. Mockito avancé : spies, captors, strict stubbing ?
+137. Robot Framework remplace-t-il tes tests backend ?
+138. Robot Framework : place dans une stratégie d'intégration ?
+139. Comment éviter un test de charge ‘spectacle’ sans valeur ?
+140. Gatling : tests de performance orientés SLA ?
+141. Comment prouves-tu qu’un endpoint WebFlux bloque en silence ?
+142. Debug WebFlux : modèle de threads et blocages cachés ?
+143. Pourquoi ton traceId disparaît en WebFlux ?
+144. Propagation de contexte en réactif : MDC et traceId ?
+145. La config sécurité WebFlux est identique à MVC ?
+146. WebFlux Security avec OAuth2 JWT ?
+147. Pourquoi un timeout global seul n’est pas suffisant ?
+148. Tuning WebClient : pool connexions, timeout, retry ?
+149. Pourquoi des tests d’intégration complets ne remplacent pas les contrats ?
+150. Contract testing API : consumer-driven contracts ?
+151. Quand utiliser Embedded Kafka et quand Testcontainers Kafka ?
+152. Tests Kafka : embedded vs Testcontainers ?
+153. Un test flaky est-il acceptable s’il passe à la relance ?
+154. Anti-flaky tests en CI ?
+155. Tu regardes quoi en premier quand p99 explose ?
+156. Profiling performance : CPU, mémoire, contention ?
+157. Comment utilises-tu réellement l’error budget dans une équipe produit ?
+158. SLI/SLO et error budget en pratique ?
+159. Comment faire un postmortem utile et non politique ?
+160. Incident drill et postmortem orienté action ?
+161. Tu as fait Angular 10. Qu’est-ce qui change vraiment en Angular 14+ ?
+162. Angular 10 vs 14+ : différences qui comptent en entretien ?
+163. Les standalone components remplacent-ils totalement NgModules ?
+164. Standalone components : intérêt et migration progressive ?
+165. OnPush améliore toujours les performances ?
+166. Change detection : Default vs OnPush ?
+167. Quel opérateur pour une recherche avec autocomplete et pourquoi ?
+168. RxJS en Angular : switchMap, mergeMap, exhaustMap ?
+169. Faut-il NgRx systématiquement sur un projet Angular senior ?
+170. State management : service local vs NgRx vs signals ?
+171. Tu stockes les tokens où dans une SPA Angular ?
+172. Sécurité front : XSS, CSRF, stockage tokens ?
+173. Comment réduire le time-to-interactive sur un front Angular volumineux ?
+174. Lazy loading et architecture modulaire front ?
+175. Pourquoi uniquement des tests e2e UI est insuffisant ?
+176. Tests Angular : unitaires, composants, intégration ?
+177. Pourquoi accessibilité et perf doivent être traitées ensemble ?
+178. Accessibilité et Web Vitals ?
+179. Comment relies-tu un front Angular réactif à un backend événementiel sans UX incohérente ?
+180. Full-stack design interview : Angular + Spring + Kafka ?
+181. Pourquoi augmenter les consumers ne scale pas toujours ?
+182. Kafka internals : partitions, consumer groups, rebalancing ?
+183. Exactly-once signifie zéro doublon partout ?
+184. Delivery semantics : at-most, at-least, exactly-once ?
+185. Comment assures-tu qu’un même event ne décrémente pas le stock 2 fois ?
+186. Consumers idempotents et déduplication ?
+187. Kafka garantit l’ordre global du topic ?
+188. Ordering guarantees et hot partitions ?
+189. Comment fais-tu évoluer un event sans casser les consumers existants ?
+190. Schéma events et évolution ?
+191. Un event Kafka est-il forcément un événement de domaine ?
+192. DDD + Kafka : domaine vs intégration ?
+193. À quoi sert mutation testing si ta couverture est déjà haute ?
+194. TDD avancé : property-based et mutation testing ?
+195. Comment démontres-tu ton niveau senior au-delà du code ?
+196. Leadership senior : mentoring, review, incidents ?
+197. Que fais-tu quand produit veut livrer vite et sécurité bloque ?
+198. Négociation des trade-offs avec produit et sécurité ?
+199. En 2 minutes, comment structures-tu ta réponse à une question croisée Java/Spring/Angular/Kafka ?
+200. Simulation finale entretien senior full-stack ?
